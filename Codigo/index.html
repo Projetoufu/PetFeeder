@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetFeeder | Alimentação Inteligente</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --roxo: #7653c9;
+            --roxo-escuro: #493078;
+            --rosa: #e9a9d1;
+            --fundo: #faf8ff;
+            --branco: #ffffff;
+            --texto: #625b70;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: #29223d;
+            line-height: 1.6;
+        }
+
+        /* MENU */
+
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255,255,255,0.97);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 20px rgba(60,40,90,0.07);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--roxo);
+            white-space: nowrap;
+        }
+
+        .logo span { color: var(--rosa); }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #514665;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 25px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: white;
+            background: var(--roxo);
+        }
+
+        /* INICIO */
+
+        .inicio {
+            min-height: 570px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #f4edff, #fff0f8);
+        }
+
+        .inicio-conteudo { max-width: 570px; }
+
+        .inicio-conteudo h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.15;
+            color: var(--roxo-escuro);
+            margin-bottom: 22px;
+        }
+
+        .inicio-conteudo h1 span { color: var(--roxo); }
+
+        .inicio-conteudo p {
+            color: var(--texto);
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .botao {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: var(--roxo);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background: var(--roxo-escuro);
+            transform: translateY(-3px);
+        }
+
+        .inicio-imagem {
+            width: 42%;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ilustracao {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e7d5ff, #f8d9ed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 145px;
+            box-shadow: 0 20px 60px rgba(118,83,201,0.15);
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* SECOES */
+
+        section {
+            padding: 85px 8%;
+            scroll-margin-top: 100px;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo h2 {
+            color: var(--roxo-escuro);
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .titulo p { color: var(--texto); }
+
+        /* SOBRE O PETFEEDER */
+
+        .sobre {
+            background: white;
+            padding: 105px 8%;
+        }
+
+        .sobre-conteudo {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .sobre-conteudo p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: var(--texto);
+            margin-bottom: 22px;
+        }
+
+        /* FUNCIONAMENTO */
+
+        .funcionamento { background: var(--fundo); }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(60,40,90,0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(118,83,201,0.13);
+        }
+
+        .icone {
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            color: var(--roxo);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--texto);
+            font-size: 15px;
+        }
+
+        /* TECNOLOGIAS */
+
+        .tecnologias { background: white; }
+
+        .tecnologia-lista {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .tecnologia {
+            background: #f7f1ff;
+            padding: 28px 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #eee3ff;
+            transition: 0.3s;
+        }
+
+        .tecnologia:hover {
+            background: #efe5ff;
+            transform: scale(1.04);
+        }
+
+        .tecnologia h3 {
+            color: var(--roxo-escuro);
+            margin-bottom: 8px;
+        }
+
+        .tecnologia p {
+            font-size: 14px;
+            color: var(--texto);
+        }
+
+        /* PAINEL */
+
+        .painel { background: var(--fundo); }
+
+        .painel .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .painel .card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--roxo-escuro);
+        }
+
+        .status {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--texto);
+        }
+
+        .status .ponto {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #bbb;
+            margin-right: 6px;
+        }
+
+        .status.online .ponto { background: #3fbf7f; }
+        .status.offline .ponto { background: #e05a6d; }
+
+        .historico {
+            max-width: 850px;
+            margin: 40px auto 0;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(60,40,90,0.06);
+            overflow-x: auto;
+        }
+
+        .historico h3 {
+            color: var(--roxo);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .historico table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .historico th,
+        .historico td {
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee3ff;
+            color: var(--texto);
+        }
+
+        .historico th { color: var(--roxo-escuro); }
+
+        /* BENEFICIOS */
+
+        .beneficios {
+            background: linear-gradient(120deg, #f4edff, #fff0f8);
+        }
+
+        .beneficios-conteudo {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .beneficio {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(60,40,90,0.04);
+        }
+
+        .beneficio span { font-size: 25px; }
+        .beneficio p { color: var(--texto); }
+
+        /* ANIMACOES */
+
+        .animar {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .animar.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RODAPE */
+
+        footer {
+            background: var(--roxo-escuro);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 { margin-bottom: 10px; }
+
+        footer p {
+            font-size: 14px;
+            color: #e5dafa;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 850px) {
+            header { justify-content: center; }
+
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .inicio-imagem { width: 100%; }
+
+            .cards { grid-template-columns: 1fr; }
+
+            .painel .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .tecnologia-lista {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px 5%;
+            }
+
+            nav { gap: 8px; }
+
+            nav a {
+                font-size: 13px;
+                padding: 9px 12px;
+            }
+
+            .inicio { padding: 60px 6%; }
+
+            .ilustracao {
+                width: 230px;
+                height: 230px;
+                font-size: 105px;
+            }
+
+            section { padding: 65px 6%; }
+
+            .sobre { padding: 75px 6%; }
+
+            .sobre-conteudo p {
+                font-size: 16px;
+            }
+
+            .titulo h2 { font-size: 27px; }
+
+            .tecnologia-lista { grid-template-columns: 1fr; }
+
+            .painel .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Pet<span>Feeder</span> 🐾</div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Projeto</a>
+            <a href="#funcionamento">Funcionamento</a>
+            <a href="#tecnologias">Tecnologias</a>
+            <a href="#painel">Painel</a>
+            <a href="#beneficios">Benefícios</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INICIO -->
+
+        <section class="inicio" id="inicio">
+
+            <div class="inicio-conteudo">
+                <h1>Mais cuidado e carinho com o <span>PetFeeder!</span></h1>
+
+                <p>
+                    Uma solução inteligente para facilitar a alimentação
+                    dos animais de estimação, trazendo mais praticidade,
+                    organização e tranquilidade para seus tutores.
+                </p>
+
+                <a href="#sobre" class="botao">Conheça o projeto</a>
+            </div>
+
+            <div class="inicio-imagem">
+                <div class="ilustracao">🐶</div>
+            </div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="sobre" id="sobre">
+
+            <div class="titulo">
+                <h2>Sobre o PetFeeder</h2>
+                <p>Conheça nossa proposta</p>
+            </div>
+
+            <div class="sobre-conteudo animar">
+
+                <p>
+                    O PetFeeder é um projeto de alimentador automático
+                    desenvolvido com o objetivo de auxiliar os tutores
+                    no cuidado diário de seus animais de estimação.
+                    A ideia surgiu da necessidade de tornar a alimentação
+                    dos pets mais prática, organizada e acessível.
+                </p>
+
+                <p>
+                    O sistema utiliza o ESP32 como unidade principal
+                    de controle, sendo responsável por executar a
+                    programação e controlar o mecanismo que realiza
+                    a liberação da ração.
+                </p>
+
+                <p>
+                    Por meio da conexão Wi-Fi, o dispositivo consegue
+                    enviar informações para um banco de dados na nuvem,
+                    permitindo acompanhar o funcionamento do alimentador
+                    por meio de um site desenvolvido para o projeto.
+                </p>
+
+                <p>
+                    Dessa forma, o PetFeeder busca demonstrar como a
+                    programação e a eletrônica podem ser utilizadas
+                    para desenvolver soluções tecnológicas que
+                    facilitam tarefas do dia a dia e contribuem
+                    para o cuidado com os animais.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FUNCIONAMENTO -->
+
+        <section class="funcionamento" id="funcionamento">
+
+            <div class="titulo">
+                <h2>Como funciona?</h2>
+                <p>Entenda as principais etapas do projeto</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card animar">
+                    <div class="icone">🧠</div>
+                    <h3>Controle inteligente</h3>
+                    <p>
+                        O ESP32 atua como unidade principal de controle,
+                        executando a programação responsável pelo
+                        funcionamento do alimentador.
+                    </p>
+                </div>
+
+                <div class="card animar">
+                    <div class="icone">🍽️</div>
+                    <h3>Liberação de alimento</h3>
+                    <p>
+                        O mecanismo do alimentador é acionado para
+                        liberar a quantidade de ração prevista
+                        no funcionamento do sistema.
+                    </p>
+                </div>
+
+                <div class="card animar">
+                    <div class="icone">📡</div>
+                    <h3>Conectividade</h3>
+                    <p>
+                        A comunicação por Wi-Fi permite que o ESP32 envie
+                        os dados do alimentador para o banco de dados
+                        e eles apareçam aqui no site.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TECNOLOGIAS -->
+
+        <section class="tecnologias" id="tecnologias">
+
+            <div class="titulo">
+                <h2>Tecnologias utilizadas</h2>
+                <p>Os recursos que tornam o projeto possível</p>
+            </div>
+
+            <div class="tecnologia-lista">
+
+                <div class="tecnologia animar">
+                    <div class="icone">🔌</div>
+                    <h3>ESP32</h3>
+                    <p>Microcontrolador responsável pelo processamento e controle do sistema.</p>
+                </div>
+
+                <div class="tecnologia animar">
+                    <div class="icone">📶</div>
+                    <h3>Wi-Fi</h3>
+                    <p>Permite a conexão do dispositivo com a rede e a comunicação pela internet.</p>
+                </div>
+
+                <div class="tecnologia animar">
+                    <div class="icone">🔥</div>
+                    <h3>Firebase</h3>
+                    <p>Banco de dados em nuvem que guarda os dados enviados pelo ESP32.</p>
+                </div>
+
+                <div class="tecnologia animar">
+                    <div class="icone">🌐</div>
+                    <h3>HTML, CSS e JS</h3>
+                    <p>Tecnologias do site, que lê o banco de dados e exibe as informações.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAINEL -->
+
+        <section class="painel" id="painel">
+
+            <div class="titulo">
+                <h2>Painel do alimentador</h2>
+                <p>Monitoramento do motor do ESP32</p>
+            </div>
+
+            <div class="status offline" id="status">
+                <span class="ponto"></span>
+                <span id="status-texto">Conectando ao Firebase...</span>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <div class="icone">⚙️</div>
+                    <h3>Estado do motor</h3>
+                    <p id="motor">--</p>
+                </div>
+
+                <div class="card">
+                    <div class="icone">🕒</div>
+                    <h3>Última atualização</h3>
+                    <p id="horario" style="font-size:18px">--</p>
+                </div>
+
+            </div>
+
+            <!-- HISTORICO -->
+
+            <div class="historico">
+
+                <h3>Últimos eventos</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Data e hora</th>
+                            <th>Motor</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabela-historico">
+                        <tr>
+                            <td colspan="2">Nenhum registro ainda.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFICIOS -->
+
+        <section class="beneficios" id="beneficios">
+
+            <div class="titulo">
+                <h2>Benefícios do projeto</h2>
+                <p>Tecnologia a favor do bem-estar animal</p>
+            </div>
+
+            <div class="beneficios-conteudo">
+
+                <div class="beneficio animar">
+                    <span>💜</span>
+                    <p>Mais praticidade na rotina dos tutores.</p>
+                </div>
+
+                <div class="beneficio animar">
+                    <span>🐾</span>
+                    <p>Auxílio na organização da alimentação dos animais.</p>
+                </div>
+
+                <div class="beneficio animar">
+                    <span>⏰</span>
+                    <p>Possibilidade de automatizar etapas da alimentação.</p>
+                </div>
+
+                <div class="beneficio animar">
+                    <span>🚀</span>
+                    <p>Aplicação de conhecimentos de programação e eletrônica.</p>
+                </div>
+
+                <div class="beneficio animar">
+                    <span>❤️</span>
+                    <p>Mais tecnologia e cuidado para os animais de estimação.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPE -->
+
+    <footer>
+
+        <h2>PetFeeder 🐾</h2>
+
+        <p>Tecnologia, praticidade e carinho para cuidar de quem você ama.</p>
+
+        <p>Projeto acadêmico de Programação Procedimental.</p>
+
+        <p>© 2026 PetFeeder - Todos os direitos reservados.</p>
+
+    </footer>
+
+
+    <!-- FIREBASE EM TEMPO REAL -->
+
+    <script type="module">
+
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+        import {
+            getDatabase,
+            ref,
+            onValue,
+            query,
+            orderByKey,
+            limitToLast
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+
+        // CONFIGURACAO FIREBASE
+
+        const firebaseConfig = {
+            databaseURL: "https://petfeeder-ea890-default-rtdb.firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getDatabase(app);
+
+        const LIMITE_ONLINE_MS = 10 * 60 * 1000;
+
+
+        // ANIMACOES
+
+        const elementos = document.querySelectorAll(".animar");
+
+        const observador = new IntersectionObserver((entradas) => {
+
+            entradas.forEach((entrada) => {
+
+                if (entrada.isIntersecting) {
+
+                    entrada.target.classList.add("visivel");
+
+                    observador.unobserve(entrada.target);
+
+                }
+
+            });
+
+        }, { threshold: 0.15 });
+
+
+        elementos.forEach((elemento) => {
+
+            observador.observe(elemento);
+
+        });
+
+
+        // CONVERSAO DE HORARIO
+
+        function converterTimestamp(timestamp) {
+
+            let valor = Number(timestamp);
+
+            if (!Number.isFinite(valor) || valor <= 0) {
+                return NaN;
+            }
+
+            if (valor < 100000000000) {
+                valor *= 1000;
+            }
+
+            return valor;
+
+        }
+
+
+        // FORMATACAO DE DATA
+
+        function formatarData(timestamp) {
+
+            const valor = converterTimestamp(timestamp);
+
+            if (!Number.isFinite(valor)) {
+                return "Data indisponível";
+            }
+
+            const data = new Date(valor);
+
+            if (isNaN(data.getTime())) {
+                return "Data inválida";
+            }
+
+            return data.toLocaleString("pt-BR");
+
+        }
+
+
+        // ESTADO DO MOTOR
+
+        function rotuloMotor(valor) {
+
+            const ligado =
+                valor === "ligado" ||
+                valor === true ||
+                valor === 1;
+
+            return ligado ? "Ligado ⚙️" : "Desligado";
+
+        }
+
+
+        // STATUS DA CONEXAO
+
+        function definirStatus(online, texto) {
+
+            const caixa = document.getElementById("status");
+
+            caixa.classList.remove("online", "offline");
+
+            caixa.classList.add(
+                online ? "online" : "offline"
+            );
+
+            document.getElementById("status-texto").textContent = texto;
+
+        }
+
+
+        // VERIFICAR CONEXAO
+
+        function verificarConexao(timestamp) {
+
+            const agora = Date.now();
+
+            const recente =
+                Number.isFinite(timestamp) &&
+                timestamp > 0 &&
+                (agora - timestamp) < LIMITE_ONLINE_MS &&
+                timestamp <= agora + 60000;
+
+            definirStatus(
+                recente,
+                recente
+                    ? "Evento recente do ESP32"
+                    : "Último evento é antigo"
+            );
+
+        }
+
+
+        // ====================================
+        // ESTADO ATUAL - TEMPO REAL
+        // ====================================
+
+        const referenciaAtual = ref(db, "atual");
+
+        onValue(referenciaAtual, (snapshot) => {
+
+            const atual = snapshot.val();
+
+            console.log("Dados atuais recebidos:", atual);
+
+
+            if (!atual) {
+
+                document.getElementById("motor").textContent = "--";
+
+                document.getElementById("horario").textContent = "--";
+
+                definirStatus(false, "Nenhum dado recebido ainda");
+
+                return;
+
+            }
+
+
+            // Primeiro procura o campo motor.
+            // Se ainda não existir, utiliza o campo led antigo.
+
+            const estadoMotor = atual.motor ?? atual.led;
+
+
+            document.getElementById("motor").textContent =
+                estadoMotor !== undefined
+                    ? rotuloMotor(estadoMotor)
+                    : "Aguardando dados";
+
+
+            document.getElementById("horario").textContent =
+                formatarData(atual.hora);
+
+
+            const timestamp = converterTimestamp(atual.hora);
+
+            verificarConexao(timestamp);
+
+
+            console.log("Painel atualizado em tempo real!");
+
+        }, (erro) => {
+
+            console.error("Erro ao receber estado atual:", erro);
+
+            definirStatus(false, "Erro na conexão com Firebase");
+
+        });
+
+
+        // ====================================
+        // HISTORICO - TEMPO REAL
+        // ====================================
+
+        const referenciaHistorico = query(
+            ref(db, "leituras"),
+            orderByKey(),
+            limitToLast(5)
+        );
+
+
+        onValue(referenciaHistorico, (snapshot) => {
+
+            const historico = snapshot.val();
+
+            const tabela = document.getElementById("tabela-historico");
+
+            tabela.replaceChildren();
+
+
+            if (!historico) {
+
+                tabela.innerHTML =
+                    '<tr><td colspan="2">Nenhum registro ainda.</td></tr>';
+
+                return;
+
+            }
+
+
+            const linhas = Object.values(historico)
+                .filter(registro => registro !== null)
+                .reverse();
+
+
+            linhas.forEach((registro) => {
+
+                const linha = document.createElement("tr");
+
+
+                // DATA
+
+                const colunaData = document.createElement("td");
+
+                colunaData.textContent =
+                    formatarData(registro.hora);
+
+
+                // MOTOR
+
+                const colunaMotor = document.createElement("td");
+
+                const estadoMotor = registro.motor ?? registro.led;
+
+                colunaMotor.textContent =
+                    estadoMotor !== undefined
+                        ? rotuloMotor(estadoMotor)
+                        : "Sem informação";
+
+
+                linha.appendChild(colunaData);
+
+                linha.appendChild(colunaMotor);
+
+                tabela.appendChild(linha);
+
+            });
+
+
+            console.log("Histórico atualizado em tempo real!");
+
+        }, (erro) => {
+
+            console.error("Erro ao receber histórico:", erro);
+
+        });
+
+
+        console.log("PetFeeder conectado ao Firebase!");
+
+    </script>
+
+</body>
+</html>
