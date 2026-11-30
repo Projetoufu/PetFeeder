@@ -1,5 +1,5 @@
 # PetFeeder — Alimentador Automático Inteligente
-Projeto de alimentação automática para animais de estimação, desenvolvido com ESP32, sensores e interface web.
+Projeto final da disciplina **Programação Procedimental (FEELT31201 — UFU)**, desenvolvido com dois microcontroladores ESP32 em linguagem C/C++, sensores, atuação eletromecânica e integração em nuvem com Firebase e interface web em tempo real.
 ## Integrantes
 - Giovanni Cotrim
 - Guilherme Oliveira
